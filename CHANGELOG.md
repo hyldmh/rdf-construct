@@ -7,7 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-- Nothing yet.
+### Fixed
+- Fixed `docs` command emitting leading-slash paths (`/assets/style.css`, `/index.html`, …)
+  for the CSS, navigation tabs, and search script when `base_url` was unset. These resolved
+  against the filesystem or web root rather than the docs directory, breaking `file://`
+  browsing and sub-path hosting (GitHub Pages project sites, etc.). Layout assets and
+  entity-to-entity links are now resolved relative to the page being rendered (`./` at the
+  root, `../` for `classes/` and `instances/`, `../../` for `properties/object/` etc.); the
+  existing `base_url` behaviour is preserved when it is set explicitly (#59)
 
 ## [0.4.6] - 2026-03-27
 
